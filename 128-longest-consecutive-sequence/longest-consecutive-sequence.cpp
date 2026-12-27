@@ -5,18 +5,18 @@ public:
         for(auto it: nums){
             st.insert(it);
         }
-        int maxlen = 0;
-        for(auto num : st){
+        int maxLen = 0;
+        for(auto it: st){
             int len = 1;
-            if(!st.count(num-1)){
-                int curr = num;
+            if(!st.count(it-1)){
+                int curr = it;
                 while(st.count(curr+1)){
-                    curr++;
                     len++;
+                    curr++;
                 }
             }
-            maxlen = max(len, maxlen);
+            maxLen = max(len, maxLen);
         }
-        return maxlen;
+        return maxLen;
     }
 };
