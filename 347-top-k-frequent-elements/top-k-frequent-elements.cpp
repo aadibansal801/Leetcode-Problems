@@ -6,9 +6,9 @@ public:
             mp[it]++;
         }
         priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>>pq;
-        for(auto [num, count]: mp){
-            pq.push({count, num});
-            if(pq.size() > k){
+        for(auto [it, cnt]: mp){
+            pq.push({cnt,it});
+            while(pq.size()>k){
                 pq.pop();
             }
         }
