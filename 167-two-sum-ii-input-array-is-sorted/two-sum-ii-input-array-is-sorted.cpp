@@ -1,17 +1,13 @@
 class Solution {
 public:
-    vector<int> twoSum(vector<int>& numbers, int target) {
-        int n = numbers.size();
+    vector<int> twoSum(vector<int>& nums, int target) {
         int i = 0;
-        int j = n-1;
+        int j = nums.size()-1;
         while(i<=j){
-            if(numbers[i]+numbers[j] == target){
-                return {i+1,j+1};
-            }else if(numbers[i]+numbers[j]<target){
-                i++;
-            }else{
-                j--;
-            }
+            int sum = nums[i] + nums[j];
+            if(sum == target) return {i+1,j+1};
+            else if(sum<target) i++;
+            else j--;
         }
         return {};
     }
