@@ -2,18 +2,15 @@ class Solution {
 public:
     int firstMissingPositive(vector<int>& nums) {
         int n = nums.size();
-        sort(nums.begin(), nums.end());
-        int i = 0;
-        while(i<n && nums[i]<=0){
-            i++;
-        }
-        if(i == n || nums[i] > 1) return 1;
-        while(i<n-1){
-            if(nums[i+1]-nums[i]>1){
-                return nums[i]+1;
+        for(int i = 0; i<n; i++){
+            while(nums[i]>=1 && nums[i]<=n && nums[i]!=i+1 && nums[nums[i]-1]!=nums[i]){
+                swap(nums[nums[i]-1], nums[i]);
             }
-            i++;
         }
-        return nums[n-1]+1;
+        for(int i = 0; i<n; i++){
+            if(nums[i] == i+1) continue;
+            return i+1;
+        }
+        return n+1;
     }
 };
