@@ -1,20 +1,30 @@
 class Solution {
 public:
     int lengthOfLIS(vector<int>& nums) {
-        int n = nums.size();
-        vector<int>next(n+1,0);
-        vector<int>curr(n+1,0);
-        for(int i = n-1; i>=0; i--){
-            for(int prev = i-1; prev>=-1; prev--){
-                int skip = next[prev+1];
-                int take = 0;
-                if(prev == -1 || nums[i] > nums[prev]){
-                    take = 1 + next[i+1];
-                }
-                curr[prev+1] = max(take, skip);
+        vector<int>tails;
+        for(auto it: nums){
+            int idx = binarySearch(tails, it);
+            if(idx == tails.size()){
+                tails.push_back(it);
+            }else{
+                tails[idx] = it;
             }
-            next = curr;
         }
-        return next[0];
+        return tails.size();
+    }
+    int binarySearch(vector<int>&tails, int x){
+        int low = 0;
+        int high = tails.size()-1;
+        int ans = tails.size();
+        while(low<=high){
+            int mid = low + (high-low)/2;
+            if(tails[mid]>=x){
+                ans = mid;
+                high = mid-1;
+            }else{
+                low = mid + 1;
+            }
+        }
+        return ans;
     }
 };
